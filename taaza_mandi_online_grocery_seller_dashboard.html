@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taaza Mandi · Farm-Direct Grocery & Seller Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (editorial serif) & Plus Jakarta Sans (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F2E8',
+              200: '#EDE3D2',
+              300: '#DFD0B8',
+            },
+            terracotta: {
+              50: '#FDF4F0',
+              100: '#FAE3D9',
+              200: '#F3C3AF',
+              500: '#C85A32',
+              600: '#B04823',
+              700: '#8F3719',
+              800: '#6F2A14',
+              900: '#4F1E0E',
+            },
+            sienna: {
+              600: '#9E472A',
+              700: '#7C351E',
+              800: '#5C2615',
+            },
+            ochre: {
+              100: '#FEF3C7',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F2E8;
+      color: #2B1D16;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F2E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C3AE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B04823;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta-200 selection:text-terracotta-900">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="switchView('shop')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-terracotta-600 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-terracotta-700 transition">
+          <!-- Custom Inline SVG Harvest Emblem -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12" />
+            <path d="M12 12C12 7.5 15.5 4 20 4C20 8.5 16.5 12 12 12Z" />
+            <path d="M12 15C12 10.5 8.5 7 4 7C4 11.5 7.5 15 12 15Z" />
+            <path d="M7 22H17" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-terracotta-900 block leading-none">Taaza Mandi</span>
+          <span class="text-[11px] uppercase tracking-widest text-sienna-600 font-semibold hidden sm:block">Farm-Direct Harvest</span>
+        </div>
+      </button>
+
+      <!-- Navigation Controls -->
+      <nav class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="nav-shop-btn" onclick="switchView('shop')"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-terracotta-600 text-cream-50 shadow-xs">
+          Shop
+        </button>
+
+        <button id="nav-seller-btn" onclick="handleSellerNav()"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-cream-200/80 text-terracotta-900 hover:bg-cream-300/70 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-terracotta-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Seller Dashboard</span>
+        </button>
+
+        <button onclick="openCartDrawer()"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-terracotta-900 text-cream-50 hover:bg-terracotta-800 flex items-center gap-1.5 shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+          </svg>
+          <span>Cart (<span id="nav-cart-count">0</span>)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST / NOTIFICATION BANNER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== VIEW 1: BUYER STOREFRONT ("SHOP") ==================== -->
+  <main id="view-shop" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-terracotta-800 via-terracotta-700 to-sienna-600 text-cream-50 p-6 sm:p-10 shadow-md">
+      <div class="relative z-10 max-w-2xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-50/15 border border-cream-50/20 text-xs font-medium tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-amber-300 live-dot"></span>
+          <span>Morning Harvest Live · Direct from Local Farms</span>
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
+          Farm-direct harvest. Fresh vegetables, fruits, and pantry dry fruits delivered daily.
+        </h1>
+        <p class="text-cream-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+          Hand-sorted produce with transparent pricing, real-time stock visibility, and instant simulated checkout synced straight to the seller ledger.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="#catalog-section" class="px-5 py-3 rounded-xl bg-cream-50 text-terracotta-900 font-bold text-sm hover:bg-cream-100 transition shadow-sm">
+            Browse Groceries
+          </a>
+          <button onclick="handleSellerNav()" class="px-5 py-3 rounded-xl bg-terracotta-900/50 border border-cream-50/25 text-cream-50 font-semibold text-sm hover:bg-terracotta-900/70 transition">
+            Open Seller Portal →
+          </button>
+        </div>
+      </div>
+
+      <!-- Decorative Botanical Circles -->
+      <div class="hidden md:block absolute -right-12 -bottom-16 w-80 h-80 rounded-full bg-terracotta-500/30 blur-2xl pointer-events-none"></div>
+      <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-cream-50/10 border border-cream-50/15 items-center justify-center pointer-events-none">
+        <div class="text-center p-4">
+          <div class="font-editorial text-3xl font-bold text-amber-200">100%</div>
+          <div class="text-xs uppercase tracking-widest text-cream-100 mt-1">Fresh Mandi Pick</div>
+          <div class="mt-3 text-[11px] text-cream-200/80">4% Flat GST · Instant Dispatch</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Filter, Search & Sort Controls -->
+    <section id="catalog-section" class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-cream-50 p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-2xs">
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+          <button onclick="setCategoryFilter('All')" data-cat="All"
+            class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta-600 text-cream-50 transition cursor-pointer">
+            All Produce
+          </button>
+          <button onclick="setCategoryFilter('Fresh Fruits')" data-cat="Fresh Fruits"
+            class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-terracotta-900 hover:bg-cream-200 transition cursor-pointer">
+            Fresh Fruits
+          </button>
+          <button onclick="setCategoryFilter('Fresh Vegetables')" data-cat="Fresh Vegetables"
+            class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-terracotta-900 hover:bg-cream-200 transition cursor-pointer">
+            Fresh Vegetables
+          </button>
+          <button onclick="setCategoryFilter('Dry Fruits')" data-cat="Dry Fruits"
+            class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-terracotta-900 hover:bg-cream-200 transition cursor-pointer">
+            Dry Fruits
+          </button>
+        </div>
+
+        <!-- Search & Sort -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-sienna-600 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input id="shop-search-input" type="text" oninput="renderShopCatalog()" placeholder="Search apples, almonds, spinach..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-100/70 border border-cream-300 text-sm text-terracotta-900 placeholder:text-sienna-600/60 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+          </div>
+
+          <select id="shop-sort-select" onchange="renderShopCatalog()"
+            class="px-3.5 py-2.5 rounded-xl bg-cream-100/70 border border-cream-300 text-sm font-medium text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white cursor-pointer">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid Header -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-terracotta-900">All Groceries</h2>
+          <p id="catalog-count-label" class="text-xs text-sienna-700 mt-0.5">Showing 18 fresh items</p>
+        </div>
+        <button onclick="openCartDrawer()" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-800 underline underline-offset-4">
+          Review Cart & Checkout →
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="shop-product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: SELLER LOGIN GATE ==================== -->
+  <main id="view-login" class="hidden flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md bg-cream-50 rounded-3xl border border-cream-200 shadow-lg p-7 sm:p-9 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-terracotta-600 text-cream-50 mx-auto flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-terracotta-900">Seller Portal Sign In</h1>
+        <p class="text-sm text-sienna-700">
+          Access real-time analytics, GST financial reports, order fulfillment, and inventory controls.
+        </p>
+      </div>
+
+      <!-- Demo Credentials Helper Box -->
+      <div class="rounded-2xl bg-terracotta-50 border border-terracotta-200 p-4 flex items-center justify-between gap-3">
+        <div class="text-xs text-terracotta-900 space-y-0.5">
+          <div class="font-bold uppercase tracking-wider text-terracotta-700">Demo Seller Credentials</div>
+          <div>Email: <span class="font-mono font-semibold">seller@taazamandi.in</span></div>
+          <div>Pass: <span class="font-mono font-semibold">admin123</span></div>
+        </div>
+        <button type="button" onclick="fillDemoCredentials()"
+          class="px-3 py-2 rounded-xl bg-terracotta-600 text-cream-50 text-xs font-semibold hover:bg-terracotta-700 transition shrink-0 cursor-pointer">
+          Auto-Fill
+        </button>
+      </div>
+
+      <form onsubmit="handleSellerLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1.5">Seller Email</label>
+          <input id="login-email" type="email" required value="seller@taazamandi.in"
+            class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1.5">Password</label>
+          <input id="login-password" type="password" required value="admin123"
+            class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white transition" />
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl bg-terracotta-600 text-cream-50 font-bold text-sm hover:bg-terracotta-700 transition shadow-sm cursor-pointer">
+          Sign In to Seller Dashboard
+        </button>
+      </form>
+
+      <div class="pt-2 text-center border-t border-cream-200">
+        <button onclick="switchView('shop')" class="text-xs font-semibold text-sienna-700 hover:text-terracotta-700">
+          ← Return to Buyer Storefront
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 3: PROTECTED SELLER DASHBOARD ==================== -->
+  <main id="view-dashboard" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Dashboard Header & Sign Out -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-terracotta-900">Seller Dashboard</h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 live-dot"></span>
+            Live Sync (5s)
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-sienna-700 mt-0.5">
+          Taaza Mandi Merchant Ledger · <span id="ist-clock-display" class="font-medium">India Standard Time</span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="resetDemoData()"
+          class="px-3.5 py-2 rounded-xl bg-cream-200 text-terracotta-900 text-xs font-semibold hover:bg-cream-300 transition cursor-pointer">
+          Reset Demo Data
+        </button>
+        <button onclick="handleSellerLogout()"
+          class="px-4 py-2 rounded-xl bg-terracotta-900 text-cream-50 text-xs font-semibold hover:bg-terracotta-800 transition cursor-pointer">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Date Range Filter Bar -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-4 sm:p-5 shadow-2xs">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:flex items-end gap-3 flex-1">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-sienna-700 mb-1">From Date</label>
+            <input id="filter-date-from" type="date"
+              class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-sienna-700 mb-1">Through Date</label>
+            <input id="filter-date-through" type="date"
+              class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="applyDateFilter()"
+              class="px-4 py-2 rounded-xl bg-terracotta-600 text-cream-50 text-sm font-semibold hover:bg-terracotta-700 transition cursor-pointer">
+              Apply dates
+            </button>
+            <button onclick="clearDateFilter()"
+              class="px-4 py-2 rounded-xl bg-cream-200 text-terracotta-900 text-sm font-semibold hover:bg-cream-300 transition cursor-pointer">
+              All time
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-cream-200">
+          <span id="active-filter-badge" class="text-xs font-medium text-sienna-700">Showing: All time</span>
+          <button onclick="manualRefreshDashboard()"
+            class="px-3.5 py-2 rounded-xl bg-cream-100 border border-cream-300 text-terracotta-900 text-xs font-semibold hover:bg-cream-200 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Store Overview KPI Grid -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Store overview</h2>
+          <p class="text-xs text-sienna-700">Real-time traffic, buyer conversion & order fulfillment funnel</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Website visits</div>
+          <div id="kpi-visits" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Unique visitors</div>
+          <div id="kpi-unique-visitors" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Registered buyers</div>
+          <div id="kpi-buyers" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Orders placed</div>
+          <div id="kpi-orders-placed" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+          <div class="text-xs text-emerald-800 font-medium">Paid orders</div>
+          <div id="kpi-paid-orders" class="text-2xl font-bold text-emerald-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+          <div class="text-xs text-amber-800 font-medium">Pending orders</div>
+          <div id="kpi-pending-orders" class="text-2xl font-bold text-amber-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Completed orders</div>
+          <div id="kpi-completed-orders" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Cancelled orders</div>
+          <div id="kpi-cancelled-orders" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-terracotta-50 border border-terracotta-200 col-span-2 sm:col-span-1">
+          <div class="text-xs text-terracotta-800 font-medium">Products sold (units)</div>
+          <div id="kpi-units-sold" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Payment Financials KPI Grid -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div>
+        <h2 class="font-editorial text-xl font-bold text-terracotta-900">Payment financials</h2>
+        <p class="text-xs text-sienna-700">Totals include simulated paid checkouts · Flat 4% GST applied</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="p-4 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Sales revenue before GST</div>
+          <div id="fin-revenue" class="text-2xl font-bold text-terracotta-900 mt-1">₹0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Receipts incl. GST</div>
+          <div id="fin-receipts" class="text-2xl font-bold text-terracotta-900 mt-1">₹0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">GST collected (4%)</div>
+          <div id="fin-gst" class="text-2xl font-bold text-terracotta-900 mt-1">₹0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Product cost</div>
+          <div id="fin-cost" class="text-2xl font-bold text-terracotta-900 mt-1">₹0.00</div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs text-emerald-800 font-semibold">Estimated gross profit</div>
+          <div id="fin-profit" class="text-2xl font-bold text-emerald-900 mt-1">₹0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Daily/Weekly/Monthly Summary & Visual Trend Bars -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Period Summary Table -->
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Daily, weekly and monthly sales</h2>
+          <p class="text-xs text-sienna-700">Figures exclude GST · Paid orders only</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-cream-200 text-xs uppercase tracking-wider text-sienna-700">
+                <th class="py-2.5 font-semibold">Period</th>
+                <th class="py-2.5 font-semibold text-right">Revenue</th>
+                <th class="py-2.5 font-semibold text-right">Gross profit</th>
+              </tr>
+            </thead>
+            <tbody id="period-sales-tbody" class="divide-y divide-cream-200/70">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Revenue & Profit Trend Bars -->
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Revenue and profit trend</h2>
+          <p class="text-xs text-sienna-700">Daily totals in India time</p>
+        </div>
+        <div id="trend-bars-container" class="space-y-4 pt-1">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Sales by Category & Best-Selling Products -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <h2 class="font-editorial text-xl font-bold text-terracotta-900">Sales by category</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-cream-200 text-xs uppercase tracking-wider text-sienna-700">
+                <th class="py-2.5 font-semibold">Category</th>
+                <th class="py-2.5 font-semibold text-right">Units</th>
+                <th class="py-2.5 font-semibold text-right">Revenue (pre-GST)</th>
+              </tr>
+            </thead>
+            <tbody id="category-sales-tbody" class="divide-y divide-cream-200/70">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <h2 class="font-editorial text-xl font-bold text-terracotta-900">Best-selling products</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-cream-200 text-xs uppercase tracking-wider text-sienna-700">
+                <th class="py-2.5 font-semibold">Product</th>
+                <th class="py-2.5 font-semibold text-right">Units sold</th>
+                <th class="py-2.5 font-semibold text-right">Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="bestsellers-tbody" class="divide-y divide-cream-200/70">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Recent Transactions & Live Customer Activity Log -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <h2 class="font-editorial text-xl font-bold text-terracotta-900">Recent transactions</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-cream-200 text-xs uppercase tracking-wider text-sienna-700">
+                <th class="py-2.5 font-semibold">Order</th>
+                <th class="py-2.5 font-semibold">Recorded at</th>
+                <th class="py-2.5 font-semibold text-right">Total</th>
+                <th class="py-2.5 font-semibold text-right">GST</th>
+              </tr>
+            </thead>
+            <tbody id="recent-transactions-tbody" class="divide-y divide-cream-200/70">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Customer activity</h2>
+          <span class="text-xs text-sienna-700">Live event stream</span>
+        </div>
+        <div class="max-h-72 overflow-y-auto pr-1">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-cream-50">
+              <tr class="border-b border-cream-200 text-xs uppercase tracking-wider text-sienna-700">
+                <th class="py-2 font-semibold">Time</th>
+                <th class="py-2 font-semibold">Activity</th>
+                <th class="py-2 font-semibold">Product or order</th>
+              </tr>
+            </thead>
+            <tbody id="activity-log-tbody" class="divide-y divide-cream-200/70">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. Inventory Alerts -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-terracotta-900">Inventory alerts</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="p-4 rounded-xl bg-cream-100/80 border border-cream-200">
+          <div class="text-xs text-sienna-700 font-medium">Active products</div>
+          <div id="alert-active-count" class="text-2xl font-bold text-terracotta-900 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="text-xs text-amber-800 font-medium">Low stock (5 or fewer)</div>
+          <div id="alert-low-count" class="text-2xl font-bold text-amber-900 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+          <div class="text-xs text-red-800 font-medium">Out of stock</div>
+          <div id="alert-out-count" class="text-2xl font-bold text-red-900 mt-1">0</div>
+        </div>
+      </div>
+      <p id="alert-summary-text" class="text-xs text-sienna-700">All products have healthy stock levels.</p>
+    </section>
+
+    <!-- 7. Order Management Section -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Orders</h2>
+          <p class="text-xs text-sienna-700">Manage simulated payments, delivery status, and cancellations (auto-restores stock)</p>
+        </div>
+      </div>
+
+      <div id="dashboard-orders-list" class="divide-y divide-cream-200">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- 8. Product Inventory Management -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Product inventory</h2>
+          <p class="text-xs text-sienna-700">Add new produce items or edit prices, cost basis, and live stock counts</p>
+        </div>
+        <button onclick="openProductModal()"
+          class="px-4 py-2.5 rounded-xl bg-terracotta-600 text-cream-50 text-sm font-semibold hover:bg-terracotta-700 transition shadow-xs self-start sm:self-auto cursor-pointer">
+          + Add product
+        </button>
+      </div>
+
+      <div class="max-w-sm">
+        <input id="inventory-search-input" type="text" oninput="renderInventoryList()" placeholder="Find a product..."
+          class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 placeholder:text-sienna-600/60 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+      </div>
+
+      <div id="dashboard-inventory-list" class="divide-y divide-cream-200">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CART DRAWER & SIMULATED CHECKOUT MODAL ==================== -->
+  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-terracotta-900/50 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-md bg-cream-50 h-full flex flex-col shadow-2xl border-l border-cream-200">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between bg-cream-100/60">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-terracotta-900">Your Mandi Basket</h2>
+          <p class="text-xs text-sienna-700">Taaza Mandi · Simulated Demo Checkout</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-cream-200 text-terracotta-900 hover:bg-cream-300 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cart Items Scrollable Body -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Checkout Form & Summary Footer -->
+      <div id="cart-checkout-footer" class="p-5 border-t border-cream-200 bg-cream-100/80 space-y-4">
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-sienna-800 mb-1">Buyer Name</label>
+            <input id="checkout-buyer-name" type="text" placeholder="e.g., Aarav Sharma"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-sienna-800 mb-1">Delivery Address</label>
+            <input id="checkout-buyer-address" type="text" placeholder="e.g., 14 Civil Lines, Ghaziabad"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600" />
+          </div>
+          <label class="flex items-center gap-2 text-xs text-sienna-800 cursor-pointer pt-0.5">
+            <input id="checkout-instant-pay" type="checkbox" checked class="rounded text-terracotta-600 focus:ring-terracotta-500" />
+            <span>Complete simulated online payment immediately</span>
+          </label>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-cream-300 text-sm">
+          <div class="flex justify-between text-sienna-800">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">₹0.00</span>
+          </div>
+          <div class="flex justify-between text-sienna-800">
+            <span>GST (4%)</span>
+            <span id="cart-gst">₹0.00</span>
+          </div>
+          <div class="flex justify-between font-bold text-base text-terracotta-900 pt-1 border-t border-cream-200">
+            <span>Demo Order Total</span>
+            <span id="cart-total">₹0.00</span>
+          </div>
+        </div>
+
+        <button onclick="simulateCheckout()"
+          class="w-full py-3.5 rounded-xl bg-terracotta-600 text-cream-50 font-bold text-sm hover:bg-terracotta-700 transition shadow-sm cursor-pointer">
+          Simulate Checkout & Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+  <div id="product-modal-backdrop" class="hidden fixed inset-0 z-50 bg-terracotta-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-cream-50 rounded-3xl border border-cream-200 shadow-2xl p-6 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <h2 id="product-modal-title" class="font-editorial text-2xl font-bold text-terracotta-900">Add New Product</h2>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-xl bg-cream-200 text-terracotta-900 hover:bg-cream-300 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="saveProductForm(event)" class="space-y-4">
+        <input type="hidden" id="prod-form-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Product Name</label>
+            <input id="prod-form-name" type="text" required placeholder="e.g., Alphonso Mango"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Category</label>
+            <select id="prod-form-category" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white">
+              <option value="Fresh Fruits">Fresh Fruits</option>
+              <option value="Fresh Vegetables">Fresh Vegetables</option>
+              <option value="Dry Fruits">Dry Fruits</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Unit / Pack Size</label>
+            <input id="prod-form-unit" type="text" required placeholder="e.g., 500 g or 6 pieces"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Stock Quantity</label>
+            <input id="prod-form-stock" type="number" min="0" required placeholder="24"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Selling Price (₹)</label>
+            <input id="prod-form-price" type="number" min="1" step="0.01" required placeholder="120"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Cost Price (₹)</label>
+            <input id="prod-form-cost" type="number" min="0" step="0.01" required placeholder="85"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sienna-800 mb-1">Product Image URL (Optional)</label>
+          <input id="prod-form-image" type="url" placeholder="https://images.unsplash.com/..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-terracotta-900 focus:outline-none focus:border-terracotta-600 focus:bg-white" />
+          <p class="text-[11px] text-sienna-700 mt-1">Leave blank to auto-generate a crisp botanical vector illustration.</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-cream-200">
+          <button type="button" onclick="closeProductModal()"
+            class="px-4 py-2.5 rounded-xl bg-cream-200 text-terracotta-900 text-sm font-semibold hover:bg-cream-300 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-terracotta-600 text-cream-50 text-sm font-bold hover:bg-terracotta-700 transition shadow-xs cursor-pointer">
+            Save Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 border-t border-cream-200 bg-cream-50 py-6 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sienna-700">
+      <div class="flex items-center gap-2">
+        <span class="font-editorial font-bold text-terracotta-900 text-sm">Taaza Mandi</span>
+        <span>· Farm-Direct Harvest & Merchant Operations</span>
+      </div>
+      <div>Demo E-Commerce & Analytics Suite · All prices in INR (₹)</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * Taaza Mandi — Complete Single-File Grocery & Seller Analytics Engine
+     * Handles localStorage persistence, seed data, SVG fallback artwork,
+     * buyer storefront filtering, simulated checkout, order fulfillment,
+     * and real-time seller financial analytics.
+     */
+
+    const STORAGE_KEY = 'taaza_mandi_state_v1';
+    const AUTH_KEY = 'taaza_mandi_seller_auth_v1';
+    const GST_RATE = 0.04; // 4% flat GST
+
+    // Helper: Generate reliable, vibrant inline SVG data-URI illustrations for produce
+    function createProduceSVG(emoji, bgHex, accentHex, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="${accentHex}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="135" r="78" fill="#ffffff" fill-opacity="0.35"/>
+        <text x="200" y="158" font-size="84" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">${emoji}</text>
+        <text x="200" y="255" font-size="16" font-weight="700" fill="#3B2316" fill-opacity="0.75" text-anchor="middle" font-family="sans-serif" letter-spacing="1">${label.toUpperCase()}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Seed Catalog: 18 Indian grocery items across Fresh Fruits, Fresh Vegetables, and Dry Fruits
+    const SEED_PRODUCTS = [
+      // Fresh Fruits (6)
+      {
+        id: 'PRD-01',
+        name: 'Himachali Royal Apple',
+        category: 'Fresh Fruits',
+        unit: '500 g',
+        price: 115,
+        cost: 82,
+        stock: 18,
+        image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🍎', '#FDE8E1', '#F7C4B4', 'Himachali Apple')
+      },
+      {
+        id: 'PRD-02',
+        name: 'Yelakki Banana',
+        category: 'Fresh Fruits',
+        unit: '6 pieces',
+        price: 55,
+        cost: 38,
+        stock: 20,
+        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🍌', '#FEF5D4', '#F9E29C', 'Yelakki Banana')
+      },
+      {
+        id: 'PRD-03',
+        name: 'Tender Fresh Coconut',
+        category: 'Fresh Fruits',
+        unit: '1 piece',
+        price: 65,
+        cost: 45,
+        stock: 21,
+        image: 'https://images.unsplash.com/photo-1581375321224-79da6fd32f6e?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥥', '#EFECE6', '#DCD4C6', 'Fresh Coconut')
+      },
+      {
+        id: 'PRD-04',
+        name: 'Nashik Green Grapes',
+        category: 'Fresh Fruits',
+        unit: '500 g',
+        price: 90,
+        cost: 64,
+        stock: 22,
+        image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🍇', '#EBF5DF', '#D2E8B9', 'Nashik Grapes')
+      },
+      {
+        id: 'PRD-05',
+        name: 'Alphonso Mango',
+        category: 'Fresh Fruits',
+        unit: '500 g',
+        price: 140,
+        cost: 102,
+        stock: 16,
+        image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥭', '#FDEBD0', '#F8C471', 'Alphonso Mango')
+      },
+      {
+        id: 'PRD-06',
+        name: 'Bhagwa Pomegranate',
+        category: 'Fresh Fruits',
+        unit: '500 g',
+        price: 135,
+        cost: 96,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🍑', '#FADBD8', '#F1948A', 'Pomegranate')
+      },
+
+      // Fresh Vegetables (6)
+      {
+        id: 'PRD-07',
+        name: 'Farm Fresh Broccoli',
+        category: 'Fresh Vegetables',
+        unit: '250 g',
+        price: 65,
+        cost: 44,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥦', '#E2F3E4', '#BCE0C0', 'Fresh Broccoli')
+      },
+      {
+        id: 'PRD-08',
+        name: 'Red Ooty Carrot',
+        category: 'Fresh Vegetables',
+        unit: '500 g',
+        price: 50,
+        cost: 34,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥕', '#FDE6D8', '#F6C2A2', 'Red Carrot')
+      },
+      {
+        id: 'PRD-09',
+        name: 'Green Capsicum',
+        category: 'Fresh Vegetables',
+        unit: '250 g',
+        price: 45,
+        cost: 30,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🫑', '#E5F4E3', '#C1E3BD', 'Green Capsicum')
+      },
+      {
+        id: 'PRD-10',
+        name: 'Agra Red Onion',
+        category: 'Fresh Vegetables',
+        unit: '1 kg',
+        price: 55,
+        cost: 38,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🧅', '#F5E1EB', '#E4BDD0', 'Red Onion')
+      },
+      {
+        id: 'PRD-11',
+        name: 'Organic Baby Spinach',
+        category: 'Fresh Vegetables',
+        unit: '250 g',
+        price: 38,
+        cost: 24,
+        stock: 4, // Intentionally low stock to highlight inventory alert
+        image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥬', '#E0F2E1', '#B7DFB9', 'Baby Spinach')
+      },
+      {
+        id: 'PRD-12',
+        name: 'Desi Hybrid Tomato',
+        category: 'Fresh Vegetables',
+        unit: '500 g',
+        price: 42,
+        cost: 28,
+        stock: 24,
+        image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🍅', '#FDE2DC', '#F7B7A8', 'Desi Tomato')
+      },
+
+      // Dry Fruits (6)
+      {
+        id: 'PRD-13',
+        name: 'California Almonds (Badam)',
+        category: 'Dry Fruits',
+        unit: '250 g',
+        price: 245,
+        cost: 185,
+        stock: 15,
+        image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🌰', '#F6E8D7', '#E5C9A8', 'California Almonds')
+      },
+      {
+        id: 'PRD-14',
+        name: 'Goan Whole Cashews (Kaju)',
+        category: 'Dry Fruits',
+        unit: '250 g',
+        price: 270,
+        cost: 205,
+        stock: 14,
+        image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🥜', '#F9EFE1', '#EAD3B5', 'Whole Cashews')
+      },
+      {
+        id: 'PRD-15',
+        name: 'Kashmiri Walnut Kernels',
+        category: 'Dry Fruits',
+        unit: '200 g',
+        price: 290,
+        cost: 220,
+        stock: 12,
+        image: 'https://images.unsplash.com/photo-1563412885-139e4045ec52?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🤎', '#EFE2D3', '#D9BFA3', 'Kashmiri Walnuts')
+      },
+      {
+        id: 'PRD-16',
+        name: 'Roasted Salted Pistachios',
+        category: 'Dry Fruits',
+        unit: '200 g',
+        price: 260,
+        cost: 195,
+        stock: 16,
+        image: 'https://images.unsplash.com/photo-1525351326368-efbb5cb6814d?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🟢', '#EAF2DF', '#CFE0B8', 'Roasted Pistachios')
+      },
+      {
+        id: 'PRD-17',
+        name: 'Golden Seedless Raisins',
+        category: 'Dry Fruits',
+        unit: '250 g',
+        price: 110,
+        cost: 78,
+        stock: 20,
+        image: 'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('✨', '#FBF0D9', '#F2D8A7', 'Golden Raisins')
+      },
+      {
+        id: 'PRD-18',
+        name: 'Medjool Premium Dates',
+        category: 'Dry Fruits',
+        unit: '250 g',
+        price: 220,
+        cost: 162,
+        stock: 18,
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',
+        fallback: createProduceSVG('🌴', '#EFE0D6', '#D8B9A6', 'Medjool Dates')
+      }
+    ];
+
+    // Helper: Get YYYY-MM-DD in local/IST format
+    function formatDateYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // Build initial state with 6 realistic sample orders and activity logs
+    function buildInitialSeedState() {
+      const now = new Date();
+      const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      const todayYMD = formatDateYMD(now);
+      const yestYMD = formatDateYMD(yesterday);
+
+      const sampleOrders = [
+        {
+          id: 'TM8421A9',
+          customerName: 'Aarav Sharma',
+          address: '42 Raj Nagar, Ghaziabad',
+          items: [
+            { productId: 'PRD-01', name: 'Himachali Royal Apple', category: 'Fresh Fruits', qty: 2, price: 115, cost: 82 },
+            { productId: 'PRD-13', name: 'California Almonds (Badam)', category: 'Dry Fruits', qty: 1, price: 245, cost: 185 }
+          ],
+          subtotal: 475.00,
+          gst: 19.00,
+          total: 494.00,
+          costTotal: 349.00,
+          status: 'paid_delivered',
+          dateYMD: yestYMD,
+          timestamp: `${yestYMD} 07:45 pm`
+        },
+        {
+          id: 'TM9154C2',
+          customerName: 'Priya Nair',
+          address: '18 Indirapuram, Ghaziabad',
+          items: [
+            { productId: 'PRD-02', name: 'Yelakki Banana', category: 'Fresh Fruits', qty: 2, price: 55, cost: 38 },
+            { productId: 'PRD-03', name: 'Tender Fresh Coconut', category: 'Fresh Fruits', qty: 2, price: 65, cost: 45 },
+            { productId: 'PRD-08', name: 'Red Ooty Carrot', category: 'Fresh Vegetables', qty: 1, price: 50, cost: 34 }
+          ],
+          subtotal: 290.00,
+          gst: 11.60,
+          total: 301.60,
+          costTotal: 200.00,
+          status: 'paid_delivered',
+          dateYMD: yestYMD,
+          timestamp: `${yestYMD} 08:20 pm`
+        },
+        {
+          id: 'TM7730F1',
+          customerName: 'Rohan Verma',
+          address: 'B-104 Kaushambi, Ghaziabad',
+          items: [
+            { productId: 'PRD-14', name: 'Goan Whole Cashews (Kaju)', category: 'Dry Fruits', qty: 1, price: 270, cost: 205 },
+            { productId: 'PRD-05', name: 'Alphonso Mango', category: 'Fresh Fruits', qty: 1, price: 140, cost: 102 }
+          ],
+          subtotal: 410.00,
+          gst: 16.40,
+          total: 426.40,
+          costTotal: 307.00,
+          status: 'paid_delivered',
+          dateYMD: todayYMD,
+          timestamp: `${todayYMD} 10:15 am`
+        },
+        {
+          id: 'TM6298D4',
+          customerName: 'Ananya Gupta',
+          address: '77 Vaishali Sector 4, Ghaziabad',
+          items: [
+            { productId: 'PRD-01', name: 'Himachali Royal Apple', category: 'Fresh Fruits', qty: 1, price: 115, cost: 82 },
+            { productId: 'PRD-04', name: 'Nashik Green Grapes', category: 'Fresh Fruits', qty: 1, price: 90, cost: 64 }
+          ],
+          subtotal: 205.00,
+          gst: 8.20,
+          total: 213.20,
+          costTotal: 146.00,
+          status: 'pending',
+          dateYMD: todayYMD,
+          timestamp: `${todayYMD} 02:30 pm`
+        },
+        {
+          id: 'TM5109E8',
+          customerName: 'Vikramaditya Singh',
+          address: '9 Kavi Nagar, Ghaziabad',
+          items: [
+            { productId: 'PRD-10', name: 'Agra Red Onion', category: 'Fresh Vegetables', qty: 2, price: 55, cost: 38 },
+            { productId: 'PRD-12', name: 'Desi Hybrid Tomato', category: 'Fresh Vegetables', qty: 2, price: 42, cost: 28 }
+          ],
+          subtotal: 194.00,
+          gst: 7.76,
+          total: 201.76,
+          costTotal: 132.00,
+          status: 'pending',
+          dateYMD: todayYMD,
+          timestamp: `${todayYMD} 05:10 pm`
+        },
+        {
+          id: 'TM4882B7',
+          customerName: 'Meera Joshi',
+          address: '301 Crossing Republik, Ghaziabad',
+          items: [
+            { productId: 'PRD-18', name: 'Medjool Premium Dates', category: 'Dry Fruits', qty: 1, price: 220, cost: 162 },
+            { productId: 'PRD-07', name: 'Farm Fresh Broccoli', category: 'Fresh Vegetables', qty: 1, price: 65, cost: 44 }
+          ],
+          subtotal: 285.00,
+          gst: 11.40,
+          total: 296.40,
+          costTotal: 206.00,
+          status: 'pending',
+          dateYMD: todayYMD,
+          timestamp: `${todayYMD} 08:40 pm`
+        }
+      ];
+
+      const sampleActivities = [
+        { time: `${todayYMD}, 08:42 pm`, type: 'Shop visit', detail: '—' },
+        { time: `${todayYMD}, 08:40 pm`, type: 'Order placed', detail: 'TM4882B7' },
+        { time: `${todayYMD}, 08:39 pm`, type: 'Added to cart', detail: 'Medjool Premium Dates' },
+        { time: `${todayYMD}, 05:10 pm`, type: 'Order placed', detail: 'TM5109E8' },
+        { time: `${todayYMD}, 02:30 pm`, type: 'Order placed', detail: 'TM6298D4' },
+        { time: `${todayYMD}, 10:15 am`, type: 'Order placed', detail: 'TM7730F1' },
+        { time: `${yestYMD}, 08:20 pm`, type: 'Order placed', detail: 'TM9154C2' },
+        { time: `${yestYMD}, 07:45 pm`, type: 'Order placed', detail: 'TM8421A9' }
+      ];
+
+      return {
+        products: JSON.parse(JSON.stringify(SEED_PRODUCTS)),
+        orders: sampleOrders,
+        activities: sampleActivities,
+        visits: 94,
+        uniqueVisitors: 36,
+        registeredBuyers: 11
+      };
+    }
+
+    // Application Runtime State
+    let appState = loadState();
+    let cart = [];
+    let currentCategory = 'All';
+    let activeDateFilter = { from: '', through: '' };
+    let currentView = 'shop';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (err) {
+        console.error('Failed to read localStorage:', err);
+      }
+      const initial = buildInitialSeedState();
+      saveState(initial);
+      return initial;
+    }
+
+    function saveState(stateObj = appState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    // Formatting Helpers
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getCurrentISTFormatted() {
+      const now = new Date();
+      const ymd = formatDateYMD(now);
+      const timeStr = now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).toLowerCase();
+      return `${ymd}, ${timeStr}`;
+    }
+
+    function logCustomerActivity(type, detail = '—') {
+      appState.activities.unshift({
+        time: getCurrentISTFormatted(),
+        type,
+        detail
+      });
+      if (appState.activities.length > 60) {
+        appState.activities.pop();
+      }
+      saveState();
+    }
+
+    // Toast Notification
+    function showToast(message, tone = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bgClass = tone === 'error'
+        ? 'bg-red-800 text-white border-red-700'
+        : 'bg-terracotta-900 text-cream-50 border-terracotta-700';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${bgClass}`;
+      el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 font-bold">✕</button>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 3600);
+    }
+
+    // ==================== NAVIGATION & AUTHENTICATION ====================
+
+    function isSellerAuthenticated() {
+      return sessionStorage.getItem(AUTH_KEY) === 'true';
+    }
+
+    function handleSellerNav() {
+      if (isSellerAuthenticated()) {
+        switchView('dashboard');
+      } else {
+        switchView('login');
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.getElementById('view-shop').classList.toggle('hidden', viewName !== 'shop');
+      document.getElementById('view-login').classList.toggle('hidden', viewName !== 'login');
+      document.getElementById('view-dashboard').classList.toggle('hidden', viewName !== 'dashboard');
+
+      // Update Nav Button Styling
+      const shopBtn = document.getElementById('nav-shop-btn');
+      const sellerBtn = document.getElementById('nav-seller-btn');
+
+      if (viewName === 'shop') {
+        shopBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-terracotta-600 text-cream-50 shadow-xs';
+        sellerBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-cream-200/80 text-terracotta-900 hover:bg-cream-300/70 flex items-center gap-1.5';
+        renderShopCatalog();
+      } else {
+        shopBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-cream-200/80 text-terracotta-900 hover:bg-cream-300/70';
+        sellerBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-terracotta-600 text-cream-50 shadow-xs flex items-center gap-1.5';
+        if (viewName === 'dashboard') {
+          renderSellerDashboard();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function fillDemoCredentials() {
+      document.getElementById('login-email').value = 'seller@taazamandi.in';
+      document.getElementById('login-password').value = 'admin123';
+      document.getElementById('login-error-msg').classList.add('hidden');
+    }
+
+    function handleSellerLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value.trim();
+      const errEl = document.getElementById('login-error-msg');
+
+      if (email === 'seller@taazamandi.in' && pass === 'admin123') {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        errEl.classList.add('hidden');
+        showToast('Signed in to Taaza Mandi Seller Dashboard');
+        switchView('dashboard');
+      } else {
+        errEl.textContent = 'Invalid seller credentials. Use seller@taazamandi.in / admin123.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleSellerLogout() {
+      sessionStorage.removeItem(AUTH_KEY);
+      showToast('Signed out of Seller Portal');
+      switchView('shop');
+    }
+
+    function resetDemoData() {
+      appState = buildInitialSeedState();
+      cart = [];
+      updateCartBadge();
+      saveState();
+      renderSellerDashboard();
+      renderShopCatalog();
+      showToast('Demo catalog, orders & analytics reset to defaults');
+    }
+
+    // ==================== BUYER STOREFRONT LOGIC ====================
+
+    function setCategoryFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === category;
+        btn.className = isSelected
+          ? 'cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta-600 text-cream-50 transition cursor-pointer'
+          : 'cat-tab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-terracotta-900 hover:bg-cream-200 transition cursor-pointer';
+      });
+      renderShopCatalog();
+    }
+
+    function renderShopCatalog() {
+      const grid = document.getElementById('shop-product-grid');
+      const searchVal = (document.getElementById('shop-search-input').value || '').trim().toLowerCase();
+      const sortVal = document.getElementById('shop-sort-select').value;
+
+      let filtered = appState.products.filter(p => {
+        const matchesCat = currentCategory === 'All' || p.category === currentCategory;
+        const matchesSearch = !searchVal ||
+          p.name.toLowerCase().includes(searchVal) ||
+          p.category.toLowerCase().includes(searchVal);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      document.getElementById('catalog-count-label').textContent =
+        `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'fresh items'}${currentCategory !== 'All' ? ' in ' + currentCategory : ''}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-cream-50 rounded-2xl border border-cream-200 p-10 text-center space-y-2">
+            <div class="font-editorial text-xl font-bold text-terracotta-900">No matching produce found</div>
+            <p class="text-sm text-sienna-700">Try clearing your search filter or switching categories.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const inCartItem = cart.find(c => c.productId === product.id);
+        const qtyInCart = inCartItem ? inCartItem.qty : 0;
+        const remainingStock = Math.max(0, product.stock - qtyInCart);
+        const isOut = product.stock <= 0;
+        const isLow = product.stock > 0 && product.stock <= 5;
+        const fallbackSrc = product.fallback || createProduceSVG('🧺', '#F7E7D8', '#E5C5A8', product.name);
+        const imgSrc = product.image || fallbackSrc;
+
+        let stockBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${product.stock} in stock</span>`;
+        if (isOut) {
+          stockBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800">Out of stock</span>`;
+        } else if (isLow) {
+          stockBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Only ${product.stock} left</span>`;
+        }
+
+        return `
+          <article class="bg-cream-50 rounded-2xl border border-cream-200 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between group">
+            <div>
+              <div class="relative h-44 bg-cream-100 overflow-hidden">
+                <img src="${imgSrc}" alt="${product.name}"
+                  onerror="this.onerror=null; this.src='${fallbackSrc}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute top-3 left-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-cream-50/95 backdrop-blur-xs text-[11px] font-bold text-terracotta-900 shadow-2xs">
+                    ${product.category}
+                  </span>
+                </div>
+                <div class="absolute top-3 right-3">
+                  ${stockBadge}
+                </div>
+              </div>
+
+              <div class="p-4 space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-editorial text-lg font-bold text-terracotta-900 leading-snug">${product.name}</h3>
+                </div>
+                <p class="text-xs text-sienna-700 font-medium">Pack size: ${product.unit}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-cream-200/70">
+              <div>
+                <span class="text-lg font-bold text-terracotta-900">₹${product.price.toFixed(2)}</span>
+              </div>
+
+              <button onclick="addToCart('${product.id}')" ${remainingStock <= 0 ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  remainingStock <= 0
+                    ? 'bg-cream-200 text-sienna-600/60 cursor-not-allowed'
+                    : 'bg-terracotta-600 text-cream-50 hover:bg-terracotta-700 shadow-2xs'
+                }">
+                ${isOut ? 'Sold Out' : remainingStock <= 0 ? 'Max in Cart' : qtyInCart > 0 ? `Add More (${qtyInCart})` : '+ Add to Cart'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== CART & SIMULATED CHECKOUT ====================
+
+    function addToCart(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product || product.stock <= 0) {
+        showToast('Item is currently out of stock', 'error');
+        return;
+      }
+
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        if (existing.qty >= product.stock) {
+          showToast(`Only ${product.stock} units available in stock`, 'error');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ productId: product.id, qty: 1 });
+      }
+
+      logCustomerActivity('Added to cart', product.name);
+      updateCartBadge();
+      renderShopCatalog();
+      showToast(`Added ${product.name} to basket`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+
+      const product = appState.products.find(p => p.id === productId);
+      const nextQty = cart[idx].qty + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (product && nextQty <= product.stock) {
+        cart[idx].qty = nextQty;
+      } else {
+        showToast('Cannot exceed available stock', 'error');
+        return;
+      }
+
+      updateCartBadge();
+      renderCartDrawer();
+      renderShopCatalog();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('nav-cart-count').textContent = totalItems;
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-checkout-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-cream-200 text-terracotta-700 flex items-center justify-center text-2xl">🧺</div>
+            <div class="font-editorial text-xl font-bold text-terracotta-900">Your basket is empty</div>
+            <p class="text-xs text-sienna-700 max-w-xs">Browse farm-direct fruits, vegetables, and dry fruits to test the live simulated checkout.</p>
+          </div>`;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = cart.map(item => {
+        const prod = appState.products.find(p => p.id === item.productId);
+        if (!prod) return '';
+        const lineTotal = prod.price * item.qty;
+        subtotal += lineTotal;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-cream-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-terracotta-900 truncate">${prod.name}</div>
+              <div class="text-xs text-sienna-700">${prod.unit} · ₹${prod.price.toFixed(2)} each</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-cream-200 text-terracotta-900 font-bold text-sm hover:bg-cream-300 cursor-pointer">−</button>
+              <span class="w-5 text-center text-sm font-bold text-terracotta-900">${item.qty}</span>
+              <button onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-cream-200 text-terracotta-900 font-bold text-sm hover:bg-cream-300 cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const gst = +(subtotal * GST_RATE).toFixed(2);
+      const total = +(subtotal + gst).toFixed(2);
+
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-gst').textContent = formatINR(gst);
+      document.getElementById('cart-total').textContent = formatINR(total);
+    }
+
+    function simulateCheckout() {
+      if (cart.length === 0) return;
+
+      const buyerName = (document.getElementById('checkout-buyer-name').value || '').trim() || 'Guest Mandi Buyer';
+      const address = (document.getElementById('checkout-buyer-address').value || '').trim() || 'Sector 18, Ghaziabad, UP';
+      const instantPay = document.getElementById('checkout-instant-pay').checked;
+
+      // Validate stock & prepare line items
+      let subtotal = 0;
+      let costTotal = 0;
+      const orderItems = [];
+
+      for (const cItem of cart) {
+        const prod = appState.products.find(p => p.id === cItem.productId);
+        if (!prod || prod.stock < cItem.qty) {
+          showToast(`Insufficient stock for ${prod ? prod.name : 'an item'}`, 'error');
+          return;
+        }
+        subtotal += prod.price * cItem.qty;
+        costTotal += prod.cost * cItem.qty;
+        orderItems.push({
+          productId: prod.id,
+          name: prod.name,
+          category: prod.category,
+          qty: cItem.qty,
+          price: prod.price,
+          cost: prod.cost
+        });
+      }
+
+      // Deduct inventory stock
+      for (const oItem of orderItems) {
+        const prod = appState.products.find(p => p.id === oItem.productId);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - oItem.qty);
+        }
+      }
+
+      const gst = +(subtotal * GST_RATE).toFixed(2);
+      const total = +(subtotal + gst).toFixed(2);
+      const orderId = 'TM' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const todayYMD = formatDateYMD(new Date());
+
+      const newOrder = {
+        id: orderId,
+        customerName: buyerName,
+        address,
+        items: orderItems,
+        subtotal: +subtotal.toFixed(2),
+        gst,
+        total,
+        costTotal: +costTotal.toFixed(2),
+        status: instantPay ? 'paid_delivered' : 'pending',
+        dateYMD: todayYMD,
+        timestamp: getCurrentISTFormatted()
+      };
+
+      appState.orders.unshift(newOrder);
+      appState.registeredBuyers += 1;
+      logCustomerActivity('Order placed', orderId);
+      saveState();
+
+      // Clear cart & update UI
+      cart = [];
+      updateCartBadge();
+      closeCartDrawer();
+      renderShopCatalog();
+      if (currentView === 'dashboard') {
+        renderSellerDashboard();
+      }
+
+      showToast(`Order ${orderId} placed (${formatINR(total)})! Stock & seller analytics updated.`);
+    }
+
+    // ==================== SELLER DASHBOARD & ANALYTICS ====================
+
+    function applyDateFilter() {
+      const from = document.getElementById('filter-date-from').value;
+      const through = document.getElementById('filter-date-through').value;
+      activeDateFilter = { from, through };
+
+      const badge = document.getElementById('active-filter-badge');
+      if (from && through) {
+        badge.textContent = `Showing: ${from} to ${through}`;
+      } else if (from) {
+        badge.textContent = `Showing: From ${from}`;
+      } else if (through) {
+        badge.textContent = `Showing: Through ${through}`;
+      } else {
+        badge.textContent = 'Showing: All time';
+      }
+      renderSellerDashboard();
+    }
+
+    function clearDateFilter() {
+      document.getElementById('filter-date-from').value = '';
+      document.getElementById('filter-date-through').value = '';
+      activeDateFilter = { from: '', through: '' };
+      document.getElementById('active-filter-badge').textContent = 'Showing: All time';
+      renderSellerDashboard();
+    }
+
+    function manualRefreshDashboard() {
+      renderSellerDashboard();
+      showToast('Seller metrics refreshed');
+    }
+
+    function getFilteredOrders() {
+      return appState.orders.filter(order => {
+        if (activeDateFilter.from && order.dateYMD < activeDateFilter.from) return false;
+        if (activeDateFilter.through && order.dateYMD > activeDateFilter.through) return false;
+        return true;
+      });
+    }
+
+    function renderSellerDashboard() {
+      if (!isSellerAuthenticated()) return;
+
+      const filteredOrders = getFilteredOrders();
+      const paidOrders = filteredOrders.filter(o => o.status === 'paid_delivered');
+      const pendingOrders = filteredOrders.filter(o => o.status === 'pending');
+      const cancelledOrders = filteredOrders.filter(o => o.status === 'cancelled');
+
+      // Units sold across active (non-cancelled) orders
+      const unitsSold = filteredOrders
+        .filter(o => o.status !== 'cancelled')
+        .reduce((sum, o) => sum + o.items.reduce((s, i) => s + i.qty, 0), 0);
+
+      // Populate Store Overview KPIs
+      document.getElementById('kpi-visits').textContent = appState.visits;
+      document.getElementById('kpi-unique-visitors').textContent = appState.uniqueVisitors;
+      document.getElementById('kpi-buyers').textContent = appState.registeredBuyers;
+      document.getElementById('kpi-orders-placed').textContent = filteredOrders.length;
+      document.getElementById('kpi-paid-orders').textContent = paidOrders.length;
+      document.getElementById('kpi-pending-orders').textContent = pendingOrders.length;
+      document.getElementById('kpi-completed-orders').textContent = paidOrders.length;
+      document.getElementById('kpi-cancelled-orders').textContent = cancelledOrders.length;
+      document.getElementById('kpi-units-sold').textContent = unitsSold;
+
+      // Financials (computed from paid orders)
+      const salesBeforeGST = paidOrders.reduce((s, o) => s + o.subtotal, 0);
+      const gstCollected = paidOrders.reduce((s, o) => s + o.gst, 0);
+      const receiptsInclGST = paidOrders.reduce((s, o) => s + o.total, 0);
+      const productCost = paidOrders.reduce((s, o) => s + o.costTotal, 0);
+      const grossProfit = salesBeforeGST - productCost;
+
+      document.getElementById('fin-revenue').textContent = formatINR(salesBeforeGST);
+      document.getElementById('fin-receipts').textContent = formatINR(receiptsInclGST);
+      document.getElementById('fin-gst').textContent = formatINR(gstCollected);
+      document.getElementById('fin-cost').textContent = formatINR(productCost);
+      document.getElementById('fin-profit').textContent = formatINR(grossProfit);
+
+      // Daily, Weekly & Monthly Sales Table
+      const todayYMD = formatDateYMD(new Date());
+      const nowMs = Date.now();
+      const sevenDaysAgoYMD = formatDateYMD(new Date(nowMs - 7 * 86400000));
+      const thirtyDaysAgoYMD = formatDateYMD(new Date(nowMs - 30 * 86400000));
+
+      const allPaid = appState.orders.filter(o => o.status === 'paid_delivered');
+      const calcPeriod = (predicate) => {
+        const subset = allPaid.filter(predicate);
+        const rev = subset.reduce((s, o) => s + o.subtotal, 0);
+        const prof = subset.reduce((s, o) => s + (o.subtotal - o.costTotal), 0);
+        return { rev, prof };
+      };
+
+      const todayStats = calcPeriod(o => o.dateYMD === todayYMD);
+      const weekStats = calcPeriod(o => o.dateYMD >= sevenDaysAgoYMD);
+      const monthStats = calcPeriod(o => o.dateYMD >= thirtyDaysAgoYMD);
+
+      document.getElementById('period-sales-tbody').innerHTML = `
+        <tr>
+          <td class="py-3 font-medium text-terracotta-900">Today (${todayYMD})</td>
+          <td class="py-3 text-right font-semibold text-terracotta-900">${formatINR(todayStats.rev)}</td>
+          <td class="py-3 text-right font-semibold text-emerald-800">${formatINR(todayStats.prof)}</td>
+        </tr>
+        <tr>
+          <td class="py-3 font-medium text-terracotta-900">Last 7 days</td>
+          <td class="py-3 text-right font-semibold text-terracotta-900">${formatINR(weekStats.rev)}</td>
+          <td class="py-3 text-right font-semibold text-emerald-800">${formatINR(weekStats.prof)}</td>
+        </tr>
+        <tr>
+          <td class="py-3 font-medium text-terracotta-900">Last 30 days</td>
+          <td class="py-3 text-right font-semibold text-terracotta-900">${formatINR(monthStats.rev)}</td>
+          <td class="py-3 text-right font-semibold text-emerald-800">${formatINR(monthStats.prof)}</td>
+        </tr>
+      `;
+
+      // Revenue & Profit Trend Bars grouped by dateYMD
+      const dailyMap = {};
+      paidOrders.forEach(o => {
+        if (!dailyMap[o.dateYMD]) dailyMap[o.dateYMD] = { rev: 0, prof: 0 };
+        dailyMap[o.dateYMD].rev += o.subtotal;
+        dailyMap[o.dateYMD].prof += (o.subtotal - o.costTotal);
+      });
+
+      const sortedDates = Object.keys(dailyMap).sort().reverse().slice(0, 5);
+      const maxRev = Math.max(1, ...sortedDates.map(d => dailyMap[d].rev));
+      const trendContainer = document.getElementById('trend-bars-container');
+
+      if (sortedDates.length === 0) {
+        trendContainer.innerHTML = `<p class="text-xs text-sienna-700 py-4">No paid transactions in the selected date range.</p>`;
+      } else {
+        trendContainer.innerHTML = sortedDates.map(dateStr => {
+          const { rev, prof } = dailyMap[dateStr];
+          const revPct = Math.min(100, Math.round((rev / maxRev) * 100));
+          const profPct = Math.min(100, Math.round((prof / maxRev) * 100));
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold text-terracotta-900">
+                <span>${dateStr}</span>
+                <span>Rev: ${formatINR(rev)} · Profit: ${formatINR(prof)}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-cream-200 overflow-hidden">
+                <div class="h-full bg-terracotta-600 rounded-full transition-all duration-500" style="width: ${revPct}%"></div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-cream-200 overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: ${profPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Sales by Category & Best-Selling Products
+      const catStats = {};
+      const prodStats = {};
+
+      paidOrders.forEach(o => {
+        o.items.forEach(item => {
+          if (!catStats[item.category]) catStats[item.category] = { units: 0, rev: 0 };
+          catStats[item.category].units += item.qty;
+          catStats[item.category].rev += item.price * item.qty;
+
+          if (!prodStats[item.name]) prodStats[item.name] = { units: 0, rev: 0 };
+          prodStats[item.name].units += item.qty;
+          prodStats[item.name].rev += item.price * item.qty;
+        });
+      });
+
+      const catRows = Object.entries(catStats).sort((a, b) => b[1].rev - a[1].rev);
+      document.getElementById('category-sales-tbody').innerHTML = catRows.length
+        ? catRows.map(([cat, data]) => `
+            <tr>
+              <td class="py-2.5 font-medium text-terracotta-900">${cat}</td>
+              <td class="py-2.5 text-right text-sienna-800">${data.units}</td>
+              <td class="py-2.5 text-right font-semibold text-terracotta-900">${formatINR(data.rev)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="3" class="py-4 text-xs text-sienna-700">No category revenue recorded yet.</td></tr>`;
+
+      const bestRows = Object.entries(prodStats).sort((a, b) => b[1].units - a[1].units).slice(0, 6);
+      document.getElementById('bestsellers-tbody').innerHTML = bestRows.length
+        ? bestRows.map(([name, data]) => `
+            <tr>
+              <td class="py-2.5 font-medium text-terracotta-900">${name}</td>
+              <td class="py-2.5 text-right font-semibold text-terracotta-900">${data.units}</td>
+              <td class="py-2.5 text-right text-sienna-800">${formatINR(data.rev)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="3" class="py-4 text-xs text-sienna-700">No product sales recorded yet.</td></tr>`;
+
+      // Recent Transactions
+      document.getElementById('recent-transactions-tbody').innerHTML = paidOrders.length
+        ? paidOrders.slice(0, 8).map(o => `
+            <tr>
+              <td class="py-2.5 font-mono text-xs font-bold text-terracotta-900">${o.id}</td>
+              <td class="py-2.5 text-xs text-sienna-700">${o.timestamp}</td>
+              <td class="py-2.5 text-right font-semibold text-terracotta-900">${formatINR(o.total)}</td>
+              <td class="py-2.5 text-right text-xs text-sienna-700">${formatINR(o.gst)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="4" class="py-4 text-xs text-sienna-700">No completed transactions in this period.</td></tr>`;
+
+      // Live Customer Activity Log
+      document.getElementById('activity-log-tbody').innerHTML = appState.activities.map(act => `
+        <tr>
+          <td class="py-2 text-sienna-700 whitespace-nowrap pr-2">${act.time}</td>
+          <td class="py-2 font-medium text-terracotta-900 pr-2">${act.type}</td>
+          <td class="py-2 text-sienna-800 font-medium">${act.detail}</td>
+        </tr>
+      `).join('');
+
+      // Inventory Alerts
+      const activeCount = appState.products.length;
+      const lowStockItems = appState.products.filter(p => p.stock > 0 && p.stock <= 5);
+      const outStockItems = appState.products.filter(p => p.stock <= 0);
+
+      document.getElementById('alert-active-count').textContent = activeCount;
+      document.getElementById('alert-low-count').textContent = lowStockItems.length;
+      document.getElementById('alert-out-count').textContent = outStockItems.length;
+
+      const alertTextEl = document.getElementById('alert-summary-text');
+      if (lowStockItems.length === 0 && outStockItems.length === 0) {
+        alertTextEl.textContent = 'All active products are well stocked.';
+      } else {
+        const names = [...outStockItems, ...lowStockItems].map(p => `${p.name} (${p.stock} left)`).join(', ');
+        alertTextEl.textContent = `Attention needed: ${names}`;
+      }
+
+      // Render Orders List & Inventory List
+      renderOrdersList(filteredOrders);
+      renderInventoryList();
+    }
+
+    function renderOrdersList(ordersToRender) {
+      const container = document.getElementById('dashboard-orders-list');
+      if (ordersToRender.length === 0) {
+        container.innerHTML = `<p class="py-6 text-sm text-sienna-700">No orders match the current date filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = ordersToRender.map(order => {
+        const itemsSummary = order.items.map(i => `${i.qty} × ${i.name}`).join(', ');
+        let actionArea = '';
+
+        if (order.status === 'pending') {
+          actionArea = `
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="markOrderPaidDelivered('${order.id}')"
+                class="px-3 py-1.5 rounded-xl bg-terracotta-600 text-cream-50 text-xs font-semibold hover:bg-terracotta-700 transition cursor-pointer">
+                Simulate payment
+              </button>
+              <button onclick="markOrderPaidDelivered('${order.id}')"
+                class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition cursor-pointer">
+                Mark delivered
+              </button>
+              <button onclick="cancelOrder('${order.id}')"
+                class="px-3 py-1.5 rounded-xl bg-cream-200 text-terracotta-900 text-xs font-semibold hover:bg-red-100 hover:text-red-800 transition cursor-pointer">
+                Cancel order
+              </button>
+            </div>
+          `;
+        } else if (order.status === 'paid_delivered') {
+          actionArea = `
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">
+              Paid · Delivered
+            </span>
+          `;
+        } else {
+          actionArea = `
+            <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold shrink-0">
+              Cancelled (Stock Restored)
+            </span>
+          `;
+        }
+
+        return `
+          <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="font-bold text-terracotta-900">
+                Order <span class="font-mono">${order.id}</span> · Test checkout
+                <span class="text-xs font-normal text-sienna-700 ml-1">(${order.timestamp})</span>
+              </div>
+              <div class="text-sienna-900"><span class="font-semibold">Customer:</span> ${order.customerName}</div>
+              <div class="text-sienna-700"><span class="font-semibold">Delivery address:</span> ${order.address}</div>
+              <div class="text-sienna-800"><span class="font-semibold">Items:</span> ${itemsSummary}</div>
+              <div class="text-xs text-sienna-700">
+                GST on order: ${formatINR(order.gst)} ·
+                <span class="font-bold text-terracotta-900">Demo order total: ${formatINR(order.total)}</span>
+              </div>
+            </div>
+            ${actionArea}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markOrderPaidDelivered(orderId) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order || order.status !== 'pending') return;
+
+      order.status = 'paid_delivered';
+      order.timestamp = getCurrentISTFormatted();
+      saveState();
+      renderSellerDashboard();
+      showToast(`Order ${orderId} marked Paid & Delivered`);
+    }
+
+    function cancelOrder(orderId) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order || order.status !== 'pending') return;
+
+      // Restore deducted stock
+      order.items.forEach(item => {
+        const prod = appState.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock += item.qty;
+        }
+      });
+
+      order.status = 'cancelled';
+      saveState();
+      renderSellerDashboard();
+      renderShopCatalog();
+      showToast(`Order ${orderId} cancelled and inventory restored`);
+    }
+
+    // ==================== INVENTORY MANAGEMENT & MODAL ====================
+
+    function renderInventoryList() {
+      const container = document.getElementById('dashboard-inventory-list');
+      const query = (document.getElementById('inventory-search-input').value || '').trim().toLowerCase();
+
+      const items = appState.products.filter(p =>
+        !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+      );
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="py-6 text-sm text-sienna-700">No products match "${query}".</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(prod => {
+        const fallbackSrc = prod.fallback || createProduceSVG('🧺', '#F7E7D8', '#E5C5A8', prod.name);
+        const imgSrc = prod.image || fallbackSrc;
+        const stockTextClass = prod.stock === 0 ? 'text-red-700 font-bold' : prod.stock <= 5 ? 'text-amber-700 font-bold' : 'text-sienna-700';
+
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="${imgSrc}" alt="${prod.name}"
+                onerror="this.onerror=null; this.src='${fallbackSrc}';"
+                class="w-12 h-12 rounded-xl object-cover border border-cream-200 shrink-0 bg-cream-100" />
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-terracotta-900 truncate">${prod.name}</div>
+                <div class="text-xs text-sienna-700">
+                  ${prod.category} · ${prod.unit} · <span class="font-semibold text-terracotta-900">₹${prod.price.toFixed(2)}</span>
+                  <span class="text-sienna-600/80">(Cost ₹${prod.cost.toFixed(2)})</span> ·
+                  <span class="${stockTextClass}">${prod.stock} in stock</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openProductModal('${prod.id}')"
+              class="px-3.5 py-1.5 rounded-xl bg-cream-200 text-terracotta-900 text-xs font-semibold hover:bg-cream-300 transition shrink-0 cursor-pointer">
+              Edit
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(productId = null) {
+      const modal = document.getElementById('product-modal-backdrop');
+      const titleEl = document.getElementById('product-modal-title');
+
+      if (productId) {
+        const prod = appState.products.find(p => p.id === productId);
+        if (!prod) return;
+        titleEl.textContent = 'Edit Product';
+        document.getElementById('prod-form-id').value = prod.id;
+        document.getElementById('prod-form-name').value = prod.name;
+        document.getElementById('prod-form-category').value = prod.category;
+        document.getElementById('prod-form-unit').value = prod.unit;
+        document.getElementById('prod-form-stock').value = prod.stock;
+        document.getElementById('prod-form-price').value = prod.price;
+        document.getElementById('prod-form-cost').value = prod.cost;
+        document.getElementById('prod-form-image').value = prod.image || '';
+      } else {
+        titleEl.textContent = 'Add New Product';
+        document.getElementById('prod-form-id').value = '';
+        document.getElementById('prod-form-name').value = '';
+        document.getElementById('prod-form-category').value = 'Fresh Fruits';
+        document.getElementById('prod-form-unit').value = '500 g';
+        document.getElementById('prod-form-stock').value = 24;
+        document.getElementById('prod-form-price').value = '';
+        document.getElementById('prod-form-cost').value = '';
+        document.getElementById('prod-form-image').value = '';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal-backdrop').classList.add('hidden');
+    }
+
+    function saveProductForm(event) {
+      event.preventDefault();
+      const id = document.getElementById('prod-form-id').value;
+      const name = document.getElementById('prod-form-name').value.trim();
+      const category = document.getElementById('prod-form-category').value;
+      const unit = document.getElementById('prod-form-unit').value.trim();
+      const stock = Math.max(0, parseInt(document.getElementById('prod-form-stock').value, 10) || 0);
+      const price = Math.max(1, parseFloat(document.getElementById('prod-form-price').value) || 0);
+      const cost = Math.max(0, parseFloat(document.getElementById('prod-form-cost').value) || 0);
+      const image = document.getElementById('prod-form-image').value.trim();
+
+      const catEmoji = category === 'Fresh Fruits' ? '🍊' : category === 'Fresh Vegetables' ? '🥗' : '🌰';
+      const fallback = createProduceSVG(catEmoji, '#F7E7D8', '#E5C5A8', name);
+
+      if (id) {
+        const existing = appState.products.find(p => p.id === id);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.unit = unit;
+          existing.stock = stock;
+          existing.price = price;
+          existing.cost = cost;
+          existing.image = image;
+          existing.fallback = fallback;
+        }
+        showToast(`Updated "${name}" in inventory`);
+      } else {
+        const newProd = {
+          id: 'PRD-' + Date.now().toString().slice(-4),
+          name,
+          category,
+          unit,
+          stock,
+          price,
+          cost,
+          image,
+          fallback
+        };
+        appState.products.unshift(newProd);
+        showToast(`Added "${name}" to catalog`);
+      }
+
+      saveState();
+      closeProductModal();
+      renderSellerDashboard();
+      renderShopCatalog();
+    }
+
+    // ==================== INITIALIZATION & LIVE SYNC ====================
+
+    function updateISTClock() {
+      const el = document.getElementById('ist-clock-display');
+      if (el) {
+        const now = new Date();
+        el.textContent = 'India Time · ' + now.toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      }
+    }
+
+    window.onload = function () {
+      // Record initial storefront visit
+      appState.visits += 1;
+      logCustomerActivity('Shop visit', '—');
+      saveState();
+
+      renderShopCatalog();
+      updateCartBadge();
+      updateISTClock();
+
+      // Live IST clock every 1 second
+      setInterval(updateISTClock, 1000);
+
+      // Auto-sync seller dashboard every 5 seconds when active
+      setInterval(() => {
+        if (currentView === 'dashboard' && isSellerAuthenticated()) {
+          renderSellerDashboard();
+        }
+      }, 5000);
+    };
+  </script>
+</body>
+</html>
