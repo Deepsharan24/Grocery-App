@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taaza Mandi — Fresh Market & Seller Hub</title>
+  <title>Sabzi &amp; Sutra — Fresh Market &amp; Seller Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -420,9 +420,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       padding: 24px;
       box-shadow: var(--shadow-md);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     /* Seller Login Card */
@@ -611,14 +613,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .inv-left {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .inv-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stock-quick-input {
+      width: 68px !important;
+      padding: 5px 8px !important;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem !important;
     }
 
     .inv-thumb {
@@ -628,6 +648,19 @@
       object-fit: cover;
       background: var(--bg-sand);
       border: 1px solid var(--border);
+    }
+
+    .daily-banner {
+      background: linear-gradient(120deg, #FFFBF5 0%, #F6EAD8 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .toast {
@@ -663,8 +696,8 @@
     <div class="brand" onclick="switchView('shop')">
       <div class="brand-badge">🌿</div>
       <div>
-        <span class="brand-title">Taaza Mandi</span>
-        <span class="brand-sub">Farm-Direct Kitchen &amp; Seller Hub</span>
+        <span class="brand-title">Sabzi &amp; Sutra</span>
+        <span class="brand-sub">Fresh Mandi Produce &amp; Live Merchant Ledger</span>
       </div>
     </div>
     <div class="nav-actions">
@@ -681,9 +714,9 @@
   <section id="view-shop">
     <div class="hero">
       <div>
-        <span class="hero-tag">Harvested Today · Delhi NCR &amp; UP</span>
+        <span class="hero-tag" id="hero-date-tag">Harvested Today · 0% GST on Fresh Produce</span>
         <h1>Straight from the mandi to your kitchen counter.</h1>
-        <p>Handpicked seasonal fruits, crisp daily vegetables, and premium dry fruits with transparent farm pricing and live stock availability.</p>
+        <p>Handpicked seasonal fruits, crisp daily vegetables, and pantry staples with transparent farm pricing, 0% GST billing, and live daily stock availability.</p>
       </div>
       <div>
         <button class="btn btn-primary" onclick="document.getElementById('catalog-anchor').scrollIntoView({behavior:'smooth'})">Browse Produce ↓</button>
@@ -716,12 +749,12 @@
     <div class="login-wrap">
       <span class="hero-tag">Merchant Portal</span>
       <h2 style="margin-bottom:6px;">Seller Sign In</h2>
-      <p style="color:var(--ink-muted); font-size:0.88rem; margin-bottom:16px;">Access live revenue analytics, simulated order fulfillment, and inventory management.</p>
+      <p style="color:var(--ink-muted); font-size:0.88rem; margin-bottom:16px;">Access daily stock replenishment, live revenue analytics, simulated order fulfillment, and inventory editing.</p>
 
       <div class="demo-hint">
         <div>
-          <strong>Demo Login:</strong><br/>
-          <code>seller@taazamandi.in</code> / <code>admin123</code>
+          <strong>Seller Credentials:</strong><br/>
+          <code>seller@sabziandsutra.in</code> / <code>admin123</code>
         </div>
         <button type="button" class="btn btn-sm btn-primary" onclick="fillDemoLogin()">Auto-Fill</button>
       </div>
@@ -729,13 +762,13 @@
       <form onsubmit="handleSellerLogin(event)">
         <div class="form-group">
           <label>Seller Email</label>
-          <input type="email" id="login-email" required placeholder="seller@taazamandi.in" />
+          <input type="email" id="login-email" required placeholder="seller@sabziandsutra.in" />
         </div>
         <div class="form-group">
           <label>Password</label>
           <input type="password" id="login-pass" required placeholder="••••••••" />
         </div>
-        <p id="login-error" style="color:var(--red-text); font-size:0.82rem; margin-bottom:10px;" class="hidden">Invalid credentials. Use seller@taazamandi.in / admin123.</p>
+        <p id="login-error" style="color:var(--red-text); font-size:0.82rem; margin-bottom:10px;" class="hidden">Invalid credentials. Use seller@sabziandsutra.in / admin123.</p>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">Enter Seller Dashboard</button>
       </form>
     </div>
@@ -746,7 +779,7 @@
     <div class="dash-header">
       <div>
         <h1 style="font-size:1.75rem;">Seller Dashboard</h1>
-        <p style="color:var(--ink-muted); font-size:0.86rem;">Taaza Mandi Merchant Operations · India Time (IST)</p>
+        <p style="color:var(--ink-muted); font-size:0.86rem;">Sabzi &amp; Sutra Merchant Operations · India Time (IST) · 0% GST Exempt Produce</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <span class="live-pill"><span class="live-dot"></span> Live · Refreshes every 5s</span>
@@ -780,7 +813,7 @@
     <div class="dash-section">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:6px;">
         <h3>Payment financials</h3>
-        <span style="font-size:0.78rem; color:var(--ink-muted);">Totals include simulated payments · 4% GST slab</span>
+        <span style="font-size:0.78rem; color:var(--olive); font-weight:600;">0% GST (Nil-rated fresh agricultural produce per Indian GST law)</span>
       </div>
       <div class="kpi-grid" id="kpi-finance"></div>
     </div>
@@ -789,7 +822,7 @@
     <div class="two-col">
       <div class="dash-section" style="margin-bottom:0;">
         <h3 style="margin-bottom:4px;">Daily, weekly and monthly sales</h3>
-        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:12px;">Figures exclude GST.</p>
+        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:12px;">Net invoice totals (0% GST).</p>
         <table>
           <thead>
             <tr><th>Period</th><th>Revenue</th><th>Gross profit</th></tr>
@@ -863,15 +896,30 @@
       </div>
     </div>
 
-    <!-- Product Inventory -->
+    <!-- Daily Stock & Product Inventory -->
     <div class="dash-section">
       <div class="dash-header">
         <div>
-          <h3>Product inventory</h3>
-          <p style="font-size:0.8rem; color:var(--ink-muted);">Search, add, or edit produce prices, costs, images, and stock levels.</p>
+          <h3>Daily Product Inventory</h3>
+          <p style="font-size:0.8rem; color:var(--ink-muted);">Each item holds a daily opening stock target that auto-refreshes each new calendar day, or you can adjust any item manually anytime.</p>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add product</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-olive btn-sm" onclick="restockAllToDailyTarget()">↻ Restock All to Today's Target</button>
+          <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add product</button>
+        </div>
       </div>
+
+      <div class="daily-banner">
+        <div>
+          <div style="font-weight:700; font-size:0.88rem;" id="daily-sync-label">Active Mandi Date: —</div>
+          <div style="font-size:0.78rem; color:var(--ink-muted);">Auto-daily refresh resets stock to each product's <strong>Daily Target</strong> at midnight IST. Toggle off if you prefer purely manual stock control.</div>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="auto-daily-toggle" onchange="toggleAutoDaily(this.checked)" />
+          Auto-refresh stock daily
+        </label>
+      </div>
+
       <div style="margin-bottom:14px;">
         <input type="text" id="inv-search" placeholder="Find a product..." style="width:100%; max-width:340px;" oninput="renderInventory()" />
       </div>
@@ -896,11 +944,11 @@
         <span id="cart-subtotal">₹0.00</span>
       </div>
       <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:8px;">
-        <span style="color:var(--ink-muted);">GST (4%)</span>
-        <span id="cart-gst">₹0.00</span>
+        <span style="color:var(--olive);">GST (0% · Exempt Fresh Produce)</span>
+        <span id="cart-gst" style="color:var(--olive);">₹0.00</span>
       </div>
       <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-bottom:14px;">
-        <span>Demo Order Total</span>
+        <span>Order Total</span>
         <span id="cart-total" style="color:var(--terracotta);">₹0.00</span>
       </div>
 
@@ -913,7 +961,7 @@
           <label>Delivery Address</label>
           <input type="text" id="chk-address" required placeholder="e.g., Indirapuram, Ghaziabad" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">Place Demo Order</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">Place Order</button>
       </form>
     </div>
   </div>
@@ -946,7 +994,7 @@
           <input type="text" id="prod-unit" required placeholder="e.g., 500 g or 1 kg" />
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
           <label>Selling Price (₹)</label>
           <input type="number" id="prod-price" step="0.01" min="1" required />
@@ -955,9 +1003,15 @@
           <label>Cost Price (₹)</label>
           <input type="number" id="prod-cost" step="0.01" min="0" required />
         </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
-          <label>In Stock</label>
+          <label>Current Stock Today</label>
           <input type="number" id="prod-stock" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Daily Opening Target</label>
+          <input type="number" id="prod-daily" min="0" required />
         </div>
       </div>
       <div class="form-group">
@@ -990,34 +1044,46 @@
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
+  // Always compute current India Standard Time (IST) date string YYYY-MM-DD
+  function getISTDateString(offsetDays = 0) {
+    const now = new Date(Date.now() + offsetDays * 86400000);
+    return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  }
+
+  function getISTTimestamp() {
+    const now = new Date();
+    const datePart = now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    const timePart = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
+    return `${datePart} ${timePart}`;
+  }
+
   const INITIAL_PRODUCTS = [
-    { id: "p1", name: "Himachali Apple", category: "Fresh Fruits", unit: "500 g", price: 115, cost: 82, stock: 18, img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=75" },
-    { id: "p2", name: "Robusta Banana", category: "Fresh Fruits", unit: "6 pieces", price: 52, cost: 36, stock: 22, img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=75" },
-    { id: "p3", name: "Tender Coconut", category: "Fresh Fruits", unit: "1 piece", price: 65, cost: 45, stock: 19, img: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=500&q=75" },
-    { id: "p4", name: "Nashik Green Grapes", category: "Fresh Fruits", unit: "500 g", price: 90, cost: 64, stock: 24, img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=75" },
-    { id: "p5", name: "Safeda Mango", category: "Fresh Fruits", unit: "500 g", price: 120, cost: 88, stock: 14, img: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=500&q=75" },
-    { id: "p6", name: "Nagpur Orange", category: "Fresh Fruits", unit: "500 g", price: 85, cost: 60, stock: 20, img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=75" },
-    { id: "p7", name: "Kandhari Pomegranate", category: "Fresh Fruits", unit: "500 g", price: 145, cost: 105, stock: 16, img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=75" },
-    { id: "p8", name: "Kagzi Lemon", category: "Fresh Fruits", unit: "250 g", price: 42, cost: 28, stock: 25, img: "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=500&q=75" },
-    { id: "p9", name: "Red Onion", category: "Fresh Vegetables", unit: "1 kg", price: 54, cost: 38, stock: 30, img: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=500&q=75" },
-    { id: "p10", name: "Farm Potato", category: "Fresh Vegetables", unit: "1 kg", price: 44, cost: 30, stock: 28, img: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=75" },
-    { id: "p11", name: "Hybrid Tomato", category: "Fresh Vegetables", unit: "500 g", price: 38, cost: 25, stock: 24, img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=75" },
-    { id: "p12", name: "Fresh Broccoli", category: "Fresh Vegetables", unit: "250 g", price: 65, cost: 44, stock: 12, img: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&q=75" },
-    { id: "p13", name: "Green Capsicum", category: "Fresh Vegetables", unit: "250 g", price: 45, cost: 31, stock: 21, img: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=500&q=75" },
-    { id: "p14", name: "Red Carrot", category: "Fresh Vegetables", unit: "500 g", price: 48, cost: 33, stock: 23, img: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=75" },
-    { id: "p15", name: "Palak Spinach", category: "Fresh Vegetables", unit: "250 g", price: 36, cost: 22, stock: 15, img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&q=75" },
-    { id: "p16", name: "California Almonds", category: "Dry Fruits", unit: "250 g", price: 245, cost: 185, stock: 18, img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=500&q=75" },
-    { id: "p17", name: "Whole W240 Cashews", category: "Dry Fruits", unit: "250 g", price: 260, cost: 195, stock: 14, img: "https://images.unsplash.com/photo-1536591375667-f3606790258f?auto=format&fit=crop&w=500&q=75" },
-    { id: "p18", name: "Roasted Makhana", category: "Dry Fruits", unit: "100 g", price: 135, cost: 92, stock: 4, img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=75" }
+    { id: "p1", name: "Himachali Apple", category: "Fresh Fruits", unit: "500 g", price: 115, cost: 82, stock: 18, dailyTarget: 20, img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=75" },
+    { id: "p2", name: "Robusta Banana", category: "Fresh Fruits", unit: "6 pieces", price: 52, cost: 36, stock: 22, dailyTarget: 25, img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=75" },
+    { id: "p3", name: "Tender Coconut", category: "Fresh Fruits", unit: "1 piece", price: 65, cost: 45, stock: 19, dailyTarget: 20, img: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=500&q=75" },
+    { id: "p4", name: "Nashik Green Grapes", category: "Fresh Fruits", unit: "500 g", price: 90, cost: 64, stock: 24, dailyTarget: 24, img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=75" },
+    { id: "p5", name: "Safeda Mango", category: "Fresh Fruits", unit: "500 g", price: 120, cost: 88, stock: 14, dailyTarget: 18, img: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=500&q=75" },
+    { id: "p6", name: "Nagpur Orange", category: "Fresh Fruits", unit: "500 g", price: 85, cost: 60, stock: 20, dailyTarget: 22, img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=75" },
+    { id: "p7", name: "Kandhari Pomegranate", category: "Fresh Fruits", unit: "500 g", price: 145, cost: 105, stock: 16, dailyTarget: 18, img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=75" },
+    { id: "p8", name: "Kagzi Lemon", category: "Fresh Fruits", unit: "250 g", price: 42, cost: 28, stock: 25, dailyTarget: 25, img: "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=500&q=75" },
+    { id: "p9", name: "Red Onion", category: "Fresh Vegetables", unit: "1 kg", price: 54, cost: 38, stock: 30, dailyTarget: 35, img: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=500&q=75" },
+    { id: "p10", name: "Farm Potato", category: "Fresh Vegetables", unit: "1 kg", price: 44, cost: 30, stock: 28, dailyTarget: 35, img: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=75" },
+    { id: "p11", name: "Hybrid Tomato", category: "Fresh Vegetables", unit: "500 g", price: 38, cost: 25, stock: 24, dailyTarget: 28, img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=75" },
+    { id: "p12", name: "Fresh Broccoli", category: "Fresh Vegetables", unit: "250 g", price: 65, cost: 44, stock: 12, dailyTarget: 15, img: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&q=75" },
+    { id: "p13", name: "Green Capsicum", category: "Fresh Vegetables", unit: "250 g", price: 45, cost: 31, stock: 21, dailyTarget: 22, img: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=500&q=75" },
+    { id: "p14", name: "Red Carrot", category: "Fresh Vegetables", unit: "500 g", price: 48, cost: 33, stock: 23, dailyTarget: 24, img: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=75" },
+    { id: "p15", name: "Palak Spinach", category: "Fresh Vegetables", unit: "250 g", price: 36, cost: 22, stock: 15, dailyTarget: 20, img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&q=75" },
+    { id: "p16", name: "California Almonds", category: "Dry Fruits", unit: "250 g", price: 245, cost: 185, stock: 18, dailyTarget: 20, img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=500&q=75" },
+    { id: "p17", name: "Whole W240 Cashews", category: "Dry Fruits", unit: "250 g", price: 260, cost: 195, stock: 14, dailyTarget: 16, img: "https://images.unsplash.com/photo-1536591375667-f3606790258f?auto=format&fit=crop&w=500&q=75" },
+    { id: "p18", name: "Roasted Makhana", category: "Dry Fruits", unit: "100 g", price: 135, cost: 92, stock: 4, dailyTarget: 15, img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=75" }
   ];
 
-  const todayISO = new Date().toISOString().slice(0, 10);
-  const yesterdayDate = new Date(Date.now() - 86400000);
-  const yesterdayISO = yesterdayDate.toISOString().slice(0, 10);
+  const todayISO = getISTDateString(0);
+  const yesterdayISO = getISTDateString(-1);
 
   const INITIAL_ORDERS = [
     {
-      id: "TM94A21C",
+      id: "SS94A21C",
       customer: "Rohan Verma",
       address: "Sector 62, Noida",
       date: yesterdayISO,
@@ -1029,7 +1095,7 @@
       ]
     },
     {
-      id: "TM71B89E",
+      id: "SS71B89E",
       customer: "Ananya Singh",
       address: "Raj Nagar Extension, Ghaziabad",
       date: yesterdayISO,
@@ -1042,7 +1108,7 @@
       ]
     },
     {
-      id: "TM52D40F",
+      id: "SS52D40F",
       customer: "Vikram Malhotra",
       address: "Preet Vihar, East Delhi",
       date: todayISO,
@@ -1054,7 +1120,7 @@
       ]
     },
     {
-      id: "TM38C12A",
+      id: "SS38C12A",
       customer: "Meera Nair",
       address: "Vaishali Sector 4, Ghaziabad",
       date: todayISO,
@@ -1068,12 +1134,12 @@
   ];
 
   const INITIAL_ACTIVITY = [
-    { time: `${todayISO} 11:05`, type: "Order placed", detail: "TM38C12A" },
+    { time: `${todayISO} 11:05`, type: "Order placed", detail: "SS38C12A" },
     { time: `${todayISO} 11:04`, type: "Added to cart", detail: "Whole W240 Cashews" },
-    { time: `${todayISO} 09:18`, type: "Order placed", detail: "TM52D40F" },
+    { time: `${todayISO} 09:18`, type: "Order placed", detail: "SS52D40F" },
     { time: `${todayISO} 09:16`, type: "Shop visit", detail: "—" },
-    { time: `${yesterdayISO} 21:15`, type: "Order placed", detail: "TM71B89E" },
-    { time: `${yesterdayISO} 19:42`, type: "Order placed", detail: "TM94A21C" }
+    { time: `${yesterdayISO} 21:15`, type: "Order placed", detail: "SS71B89E" },
+    { time: `${yesterdayISO} 19:42`, type: "Order placed", detail: "SS94A21C" }
   ];
 
   // State backed by localStorage
@@ -1082,20 +1148,50 @@
   let cart = [];
 
   function loadState() {
-    const saved = localStorage.getItem("taaza_mandi_state_v1");
-    if (saved) return JSON.parse(saved);
+    const saved = localStorage.getItem("sabzi_sutra_state_v2");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Ensure backward compatibility for dailyTarget fields
+      parsed.products.forEach(p => {
+        if (typeof p.dailyTarget !== "number") p.dailyTarget = p.stock || 20;
+      });
+      if (typeof parsed.autoDailyRestock !== "boolean") parsed.autoDailyRestock = true;
+      if (!parsed.lastInventoryDate) parsed.lastInventoryDate = getISTDateString(0);
+      return parsed;
+    }
     return {
       products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
       orders: JSON.parse(JSON.stringify(INITIAL_ORDERS)),
       activity: JSON.parse(JSON.stringify(INITIAL_ACTIVITY)),
       visits: 64,
       uniqueBrowsers: 23,
-      sellerLoggedIn: false
+      sellerLoggedIn: false,
+      autoDailyRestock: true,
+      lastInventoryDate: getISTDateString(0)
     };
   }
 
   function saveState() {
-    localStorage.setItem("taaza_mandi_state_v1", JSON.stringify(state));
+    localStorage.setItem("sabzi_sutra_state_v2", JSON.stringify(state));
+  }
+
+  // Day-by-day automatic inventory rollover check
+  function checkDailyInventoryRollover(silent = false) {
+    const currentISTDate = getISTDateString(0);
+    if (state.lastInventoryDate !== currentISTDate) {
+      state.lastInventoryDate = currentISTDate;
+      if (state.autoDailyRestock) {
+        state.products.forEach(p => {
+          const base = typeof p.dailyTarget === "number" ? p.dailyTarget : 20;
+          // Apply slight natural mandi harvest variation (-1 to +2 units) around daily target
+          const delta = Math.floor(Math.random() * 4) - 1;
+          p.stock = Math.max(0, base + delta);
+        });
+        logActivity("Daily stock refreshed", currentISTDate);
+        if (!silent) showToast(`Inventory auto-refreshed for ${currentISTDate}`);
+      }
+      saveState();
+    }
   }
 
   function showToast(msg) {
@@ -1107,9 +1203,7 @@
   }
 
   function logActivity(type, detail = "—") {
-    const now = new Date();
-    const stamp = now.toISOString().slice(0, 10) + " " + now.toTimeString().slice(0, 5);
-    state.activity.unshift({ time: stamp, type, detail });
+    state.activity.unshift({ time: getISTTimestamp(), type, detail });
     if (state.activity.length > 60) state.activity.pop();
     saveState();
   }
@@ -1141,7 +1235,7 @@
 
   // Seller Authentication
   function fillDemoLogin() {
-    document.getElementById("login-email").value = "seller@taazamandi.in";
+    document.getElementById("login-email").value = "seller@sabziandsutra.in";
     document.getElementById("login-pass").value = "admin123";
   }
 
@@ -1149,11 +1243,11 @@
     e.preventDefault();
     const email = document.getElementById("login-email").value.trim().toLowerCase();
     const pass = document.getElementById("login-pass").value;
-    if (email === "seller@taazamandi.in" && pass === "admin123") {
+    if (email === "seller@sabziandsutra.in" && pass === "admin123") {
       state.sellerLoggedIn = true;
       saveState();
       document.getElementById("login-error").classList.add("hidden");
-      showToast("Signed in to Seller Dashboard");
+      showToast("Signed in to Sabzi & Sutra Dashboard");
       switchView("seller");
     } else {
       document.getElementById("login-error").classList.remove("hidden");
@@ -1176,6 +1270,7 @@
   }
 
   function renderShop() {
+    document.getElementById("hero-date-tag").textContent = `Fresh Mandi Stock (${getISTDateString(0)}) · 0% GST`;
     const q = document.getElementById("shop-search").value.trim().toLowerCase();
     const sort = document.getElementById("shop-sort").value;
 
@@ -1222,7 +1317,7 @@
     }).join("");
   }
 
-  // Cart & Simulated Checkout
+  // Cart & Simulated Checkout (0% GST)
   function toggleCart(open) {
     document.getElementById("cart-backdrop").classList.toggle("open", open);
     if (open) renderCart();
@@ -1267,7 +1362,7 @@
   function renderCart() {
     const wrap = document.getElementById("cart-items");
     if (!cart.length) {
-      wrap.innerHTML = `<p style="color:var(--ink-muted); margin-top:24px;">Your basket is empty. Add fresh fruits, vegetables, or dry fruits to test checkout.</p>`;
+      wrap.innerHTML = `<p style="color:var(--ink-muted); margin-top:24px;">Your basket is empty. Add fresh fruits, vegetables, or dry fruits to place an order.</p>`;
       document.getElementById("cart-subtotal").textContent = "₹0.00";
       document.getElementById("cart-gst").textContent = "₹0.00";
       document.getElementById("cart-total").textContent = "₹0.00";
@@ -1295,8 +1390,8 @@
       `;
     }).join("");
 
-    const gst = +(sub * 0.04).toFixed(2);
-    const total = +(sub + gst).toFixed(2);
+    const gst = 0;
+    const total = +sub.toFixed(2);
     document.getElementById("cart-subtotal").textContent = `₹${sub.toFixed(2)}`;
     document.getElementById("cart-gst").textContent = `₹${gst.toFixed(2)}`;
     document.getElementById("cart-total").textContent = `₹${total.toFixed(2)}`;
@@ -1329,10 +1424,9 @@
       });
     }
 
-    const orderId = "TM" + Math.random().toString(36).substring(2, 8).toUpperCase();
-    const now = new Date();
-    const dateStr = now.toISOString().slice(0, 10);
-    const stamp = `${dateStr} ${now.toTimeString().slice(0, 5)}`;
+    const orderId = "SS" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const dateStr = getISTDateString(0);
+    const stamp = getISTTimestamp();
 
     state.orders.unshift({
       id: orderId,
@@ -1350,7 +1444,7 @@
     saveState();
     toggleCart(false);
     renderShop();
-    showToast(`Demo Order ${orderId} placed!`);
+    showToast(`Order ${orderId} placed (0% GST)!`);
   }
 
   // Seller Dashboard Analytics & Operations
@@ -1370,17 +1464,20 @@
     });
   }
 
+  // 0% GST Calculation as per Indian GST exemption for fresh produce
   function calcOrderMoney(order) {
     const subtotal = order.items.reduce((s, i) => s + i.price * i.qty, 0);
     const cost = order.items.reduce((s, i) => s + i.cost * i.qty, 0);
-    const gst = +(subtotal * 0.04).toFixed(2);
-    const total = +(subtotal + gst).toFixed(2);
+    const gst = 0;
+    const total = +subtotal.toFixed(2);
     const units = order.items.reduce((s, i) => s + i.qty, 0);
     return { subtotal, cost, gst, total, profit: subtotal - cost, units };
   }
 
   function renderDashboard() {
     if (!state.sellerLoggedIn) return;
+    checkDailyInventoryRollover(true);
+
     const orders = getFilteredOrders();
     const paidOrders = orders.filter(o => o.status === "Paid");
     const pendingOrders = orders.filter(o => o.status === "Pending");
@@ -1410,16 +1507,16 @@
     `;
 
     document.getElementById("kpi-finance").innerHTML = `
-      <div class="kpi-box"><div class="kpi-label">Sales revenue (ex. GST)</div><div class="kpi-val">₹${rev.toFixed(2)}</div></div>
-      <div class="kpi-box"><div class="kpi-label">Receipts incl. GST</div><div class="kpi-val">₹${receipts.toFixed(2)}</div></div>
-      <div class="kpi-box"><div class="kpi-label">GST collected</div><div class="kpi-val">₹${gstTotal.toFixed(2)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Net sales revenue</div><div class="kpi-val">₹${rev.toFixed(2)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Total receipts (0% GST)</div><div class="kpi-val">₹${receipts.toFixed(2)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">GST collected (Exempt)</div><div class="kpi-val">₹${gstTotal.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="kpi-label">Product cost</div><div class="kpi-val">₹${costTotal.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="kpi-label">Estimated gross profit</div><div class="kpi-val" style="color:var(--olive);">₹${grossProfit.toFixed(2)}</div></div>
     `;
 
     // Period Breakdown
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const todayStr = getISTDateString(0);
+    const weekAgo = getISTDateString(-7);
     const monthPrefix = todayStr.slice(0, 7);
 
     const sumPeriod = (fn) => paidOrders.filter(fn).reduce((acc, o) => {
@@ -1488,7 +1585,7 @@
     document.getElementById("recent-tx-body").innerHTML = paidOrders.length
       ? paidOrders.slice(0, 6).map(o => {
           const m = calcOrderMoney(o);
-          return `<tr><td><strong>${o.id}</strong></td><td>${o.timestamp}</td><td>₹${m.total.toFixed(2)}</td><td>₹${m.gst.toFixed(2)}</td></tr>`;
+          return `<tr><td><strong>${o.id}</strong></td><td>${o.timestamp}</td><td>₹${m.total.toFixed(2)}</td><td>₹0.00 (0%)</td></tr>`;
         }).join("")
       : `<tr><td colspan="4" style="color:var(--ink-muted);">No settled transactions</td></tr>`;
 
@@ -1520,10 +1617,10 @@
       return `
         <div class="order-card">
           <div>
-            <div style="font-weight:700; font-size:0.95rem;">Order ${o.id} · <span style="color:var(--ink-muted); font-weight:500;">Test checkout</span></div>
+            <div style="font-weight:700; font-size:0.95rem;">Order ${o.id} · <span style="color:var(--olive); font-weight:600;">0% GST</span></div>
             <div style="font-size:0.84rem; margin-top:2px;"><strong>Customer:</strong> ${o.customer} · <span style="color:var(--ink-muted);">${o.address}</span></div>
             <div style="font-size:0.84rem; margin-top:2px;"><strong>Items:</strong> ${itemText}</div>
-            <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:3px;">GST ₹${m.gst.toFixed(2)} · <strong>Demo order total ₹${m.total.toFixed(2)}</strong> · ${o.timestamp}</div>
+            <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:3px;">GST ₹0.00 · <strong>Order total ₹${m.total.toFixed(2)}</strong> · ${o.timestamp}</div>
           </div>
           <div>${controls}</div>
         </div>
@@ -1535,6 +1632,10 @@
       <tr><td>${a.time}</td><td>${a.type}</td><td>${a.detail}</td></tr>
     `).join("");
 
+    // Daily Inventory Header Controls
+    document.getElementById("daily-sync-label").textContent = `Active Mandi Date: ${state.lastInventoryDate} (IST)`;
+    document.getElementById("auto-daily-toggle").checked = !!state.autoDailyRestock;
+
     renderInventory();
   }
 
@@ -1543,7 +1644,6 @@
     if (!order || order.status !== "Pending") return;
 
     if (newStatus === "Cancelled") {
-      // Restore stock back to inventory
       order.items.forEach(it => {
         const prod = state.products.find(p => p.id === it.productId);
         if (prod) prod.stock += it.qty;
@@ -1555,23 +1655,68 @@
     showToast(`Order ${orderId} marked as ${newStatus}`);
   }
 
-  // Inventory CRUD
+  // Daily Stock & Inventory CRUD
+  function toggleAutoDaily(enabled) {
+    state.autoDailyRestock = enabled;
+    saveState();
+    showToast(enabled ? "Daily auto-restock enabled" : "Daily auto-restock paused (manual mode)");
+  }
+
+  function restockAllToDailyTarget() {
+    const today = getISTDateString(0);
+    state.lastInventoryDate = today;
+    state.products.forEach(p => {
+      p.stock = typeof p.dailyTarget === "number" ? p.dailyTarget : 20;
+    });
+    logActivity("Restocked to daily target", today);
+    saveState();
+    renderDashboard();
+    renderShop();
+    showToast("All items restocked to their daily opening targets");
+  }
+
+  function quickAdjustStock(productId, delta) {
+    const prod = state.products.find(p => p.id === productId);
+    if (!prod) return;
+    prod.stock = Math.max(0, prod.stock + delta);
+    saveState();
+    renderDashboard();
+    renderShop();
+  }
+
+  function quickSetStock(productId, val) {
+    const prod = state.products.find(p => p.id === productId);
+    if (!prod) return;
+    const parsed = parseInt(val, 10);
+    prod.stock = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+    saveState();
+    renderDashboard();
+    renderShop();
+    showToast(`${prod.name} stock updated to ${prod.stock}`);
+  }
+
   function renderInventory() {
     const q = (document.getElementById("inv-search").value || "").trim().toLowerCase();
     const items = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
 
     document.getElementById("inventory-list").innerHTML = items.map(p => {
       const fallback = makeProduceSVG(p.name, "#B84A27", "#D96B27");
+      const target = typeof p.dailyTarget === "number" ? p.dailyTarget : p.stock;
       return `
         <div class="inv-row">
           <div class="inv-left">
             <img class="inv-thumb" src="${p.img || fallback}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallback}'" />
             <div>
               <div style="font-weight:700; font-size:0.92rem;">${p.name}</div>
-              <div style="font-size:0.8rem; color:var(--ink-muted);">${p.category} · ${p.unit} · ₹${p.price.toFixed(2)} (Cost ₹${p.cost.toFixed(2)}) · <strong>${p.stock} in stock</strong></div>
+              <div style="font-size:0.8rem; color:var(--ink-muted);">${p.category} · ${p.unit} · ₹${p.price.toFixed(2)} (Cost ₹${p.cost.toFixed(2)}) · Daily target: <strong>${target}</strong></div>
             </div>
           </div>
-          <button class="btn btn-sm" onclick="openProductModal('${p.id}')">Edit</button>
+          <div class="inv-controls">
+            <button class="btn btn-sm" title="Decrease stock" onclick="quickAdjustStock('${p.id}', -1)">−</button>
+            <input type="number" min="0" class="stock-quick-input" value="${p.stock}" onchange="quickSetStock('${p.id}', this.value)" title="Today's live stock" />
+            <button class="btn btn-sm" title="Increase stock" onclick="quickAdjustStock('${p.id}', 1)">+</button>
+            <button class="btn btn-sm" onclick="openProductModal('${p.id}')">Edit</button>
+          </div>
         </div>
       `;
     }).join("");
@@ -1581,7 +1726,7 @@
     document.getElementById("product-modal").classList.add("open");
     if (productId) {
       const p = state.products.find(x => x.id === productId);
-      document.getElementById("modal-title").textContent = "Edit Product";
+      document.getElementById("modal-title").textContent = "Edit Product & Daily Target";
       document.getElementById("prod-id").value = p.id;
       document.getElementById("prod-name").value = p.name;
       document.getElementById("prod-cat").value = p.category;
@@ -1589,6 +1734,7 @@
       document.getElementById("prod-price").value = p.price;
       document.getElementById("prod-cost").value = p.cost;
       document.getElementById("prod-stock").value = p.stock;
+      document.getElementById("prod-daily").value = typeof p.dailyTarget === "number" ? p.dailyTarget : p.stock;
       document.getElementById("prod-img").value = p.img || "";
     } else {
       document.getElementById("modal-title").textContent = "Add Product";
@@ -1599,6 +1745,7 @@
       document.getElementById("prod-price").value = "";
       document.getElementById("prod-cost").value = "";
       document.getElementById("prod-stock").value = 24;
+      document.getElementById("prod-daily").value = 24;
       document.getElementById("prod-img").value = "";
     }
   }
@@ -1617,13 +1764,14 @@
       price: parseFloat(document.getElementById("prod-price").value),
       cost: parseFloat(document.getElementById("prod-cost").value),
       stock: parseInt(document.getElementById("prod-stock").value, 10),
+      dailyTarget: parseInt(document.getElementById("prod-daily").value, 10),
       img: document.getElementById("prod-img").value.trim()
     };
 
     if (id) {
       const idx = state.products.findIndex(p => p.id === id);
       if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload };
-      showToast("Product updated");
+      showToast("Product & daily target updated");
     } else {
       state.products.unshift({ id: "p" + Date.now(), ...payload });
       showToast("New product added to inventory");
@@ -1636,7 +1784,7 @@
   }
 
   function resetDemoData() {
-    localStorage.removeItem("taaza_mandi_state_v1");
+    localStorage.removeItem("sabzi_sutra_state_v2");
     state = loadState();
     state.sellerLoggedIn = true;
     saveState();
@@ -1645,12 +1793,14 @@
     showToast("Demo store reset to defaults");
   }
 
-  // Boot & 5-second live refresh loop
+  // Boot & 5-second live refresh loop (also checks midnight IST date rollover)
   (function init() {
+    checkDailyInventoryRollover(true);
     state.visits += 1;
     logActivity("Shop visit", "—");
     renderShop();
     setInterval(() => {
+      checkDailyInventoryRollover(false);
       if (state.sellerLoggedIn && !document.getElementById("view-dashboard").classList.contains("hidden")) {
         renderDashboard();
       }
